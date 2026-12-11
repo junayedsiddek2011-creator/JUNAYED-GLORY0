@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="auth-wrap"><div class="auth-card"><div class="eyebrow">JUNAYED TCP WEB / ACCESS</div><h2>{{ mode }}</h2><p class="muted">Your control panel starts here.</p>
+<form method="post"><label>Username</label><input name="username" minlength="3" maxlength="24" required autocomplete="username" placeholder="your_username">
+<label>Password</label><input name="password" type="password" minlength="8" required autocomplete="{% if mode == 'Sign in' %}current-password{% else %}new-password{% endif %}" placeholder="At least 8 characters">
+<button class="btn primary full" type="submit">{{ mode }} <span>→</span></button></form>
+<p class="switch">{% if mode == 'Sign in' %}New here? <a href="{{ url_for('register') }}">Create account</a>{% else %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>{% endif %}</p>
+</div></div>{% endblock %}

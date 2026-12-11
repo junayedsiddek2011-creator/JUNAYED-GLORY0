@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<div class="dash-head"><div><div class="eyebrow">CONTROL CENTER / USER SPACE</div><h1>Welcome, <em>{{ user.username }}</em></h1><p class="muted">Your isolated TCP workspace.</p></div><div class="status"><i class="{{ 'online' if running else '' }}"></i>{{ 'PROCESS RUNNING' if running else 'PROCESS STOPPED' }}</div></div>
+<div class="stats"><div class="stat"><span>ENGINE</span><strong>BRYAN CODEX</strong><small>Original source modules</small></div><div class="stat"><span>SESSION MODE</span><strong>ISOLATED</strong><small>Private user workspace</small></div><div class="stat"><span>PROCESS</span><strong>{{ 'ACTIVE' if running else 'IDLE' }}</strong><small>Current web instance</small></div></div>
+<div class="dash-grid"><section class="panel"><div class="panel-title"><div><div class="eyebrow">01 / CONFIGURATION</div><h2>Game account</h2></div><span class="tag">PRIVATE</span></div>
+<form method="post" action="{{ url_for('configure') }}"><label>Region</label><select name="region">{% for r in ['IND','BD','BR','US','SAC','NA','EU','ME','SG','ID','TH','VN','TW','PK','RU'] %}<option value="{{r}}" {% if settings and settings.region==r %}selected{% endif %}>{{r}}</option>{% endfor %}</select>
+<label>Game UID</label><input name="game_uid" inputmode="numeric" required value="{{ settings.uid if settings else '' }}" placeholder="Enter numeric UID">
+<label>Game account password</label><input name="game_password" type="password" required autocomplete="new-password" placeholder="Enter account password">
+<p class="hint">Credentials are stored per user on this server. Use an account you are authorized to access.</p>
+<button class="btn primary full" type="submit" {% if running %}disabled{% endif %}>Save configuration <span>→</span></button></form></section>
+<section class="panel"><div class="panel-title"><div><div class="eyebrow">02 / PROCESS</div><h2>Bot controls</h2></div><span class="tag">ENGINE</span></div>
+<p class="muted">Start the original TCP engine using your saved configuration. The panel reports process launch; successful game login must be confirmed in logs.</p>
+<div class="control-stack"><form method="post" action="{{ url_for('start_bot') }}"><button class="btn primary full" {% if running %}disabled{% endif %}>▶ Start bot</button></form>
+<form method="post" action="{{ url_for('stop_bot') }}"><button class="btn danger full" {% if not running %}disabled{% endif %}>■ Stop bot</button></form></div>
+<div class="notice">Keep your account credentials private. Do not share your login with other users.</div></section></div>
+<section class="panel logs"><div class="panel-title"><div><div class="eyebrow">03 / TELEMETRY</div><h2>Live console logs</h2></div><button class="btn small ghost" onclick="loadLogs()">↻ Refresh</button></div><pre id="logs">{% for line in logs %}{{ line }}&#10;{% else %}Waiting for bot output...{% endfor %}</pre><div class="log-foot"><span id="log-state">AUTO REFRESH / 5 SEC</span><span>BRYAN CODEX CREDIT RETAINED</span></div></section>
+{% endblock %}
+{% block scripts %}<script>
+async function loadLogs(){try{const r=await fetch('/api/logs');const d=await r.json();document.getElementById('logs').textContent=d.lines.join('\\n')||'Waiting for bot output...';document.getElementById('log-state').textContent=d.running?'PROCESS ONLINE / AUTO REFRESH':'PROCESS IDLE / AUTO REFRESH';}catch(e){}}
+setInterval(loadLogs,5000);
+</script>{% endblock %}

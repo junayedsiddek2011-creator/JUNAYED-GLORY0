@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero">
+ <div class="eyebrow"><span class="pulse"></span> TCP CONTROL PLATFORM</div>
+ <h1>Control your<br><em>TCP experience.</em></h1>
+ <p class="lead">A clean, isolated control panel for your BRYAN CODEX TCP engine. Manage your own account and monitor your bot from one dashboard.</p>
+ <div class="actions"><a class="btn primary" href="{{ url_for('register') }}">Get started <span>↗</span></a><a class="btn ghost" href="{{ url_for('login') }}">Sign in</a></div>
+ <div class="hero-foot"><span>01 / PRIVATE SESSIONS</span><span>02 / LIVE LOGS</span><span>03 / RAILWAY READY</span></div>
+</section>
+<section class="feature-grid">
+ <article><b>01</b><h3>Private sessions</h3><p>Each registered user gets a separate bot workspace and account configuration.</p></article>
+ <article><b>02</b><h3>Live monitoring</h3><p>Review recent console output and see whether your process is running.</p></article>
+ <article><b>03</b><h3>Secure access</h3><p>Hashed website passwords and user-specific settings.</p></article>
+</section>
+{% endblock %}
